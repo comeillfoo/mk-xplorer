@@ -35,9 +35,13 @@ def main() -> int:
 
     # preprocess
     lines = preprocess(lines)
+    print('\n'.join(lines))
+    print('========[ cut here ]========')
 
     # tokenize
-    tokens = tokenize(lines)
+    tokens = list(tokenize(lines))
+    print(tokens)
+    print('========[ cut here ]========')
     return 0
 
 
