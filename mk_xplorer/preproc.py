@@ -40,6 +40,10 @@ def read_logical_line(lines: Iterable[str]) -> Generator[str, None, None]:
             logic_line.write(line.removesuffix('\\').rstrip())
             logic_line.write(' ')
 
+    line = logic_line.getvalue()
+    if len(line) > 0:
+        yield line[:-1]
+
 
 # TODO: protect from removing comments in recipes
 def remove_comments(line: str) -> str:
